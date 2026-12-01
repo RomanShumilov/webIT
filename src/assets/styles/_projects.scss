@@ -1,0 +1,119 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.projects {
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+
+    @include tablet { flex-direction: column; align-items: stretch; gap: 16px; }
+  }
+
+  &__tabs {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+  }
+
+  &__tab {
+    display: block;
+    padding: 8px 16px;
+    white-space: nowrap;
+    font-size: 18px;
+    border-bottom: 2px solid transparent;
+
+    &--active { border-bottom-color: var(--blue); }
+
+    @include mobile { font-size: 16px; padding: 8px 12px; }
+  }
+
+  &__more {
+    flex: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  &__card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+
+    @include tablet { grid-template-columns: 1fr; gap: 24px; }
+  }
+
+  &__name {
+    margin: 0 0 32px;
+    font-size: 40px;
+    line-height: 52px;
+    font-weight: 700;
+
+    @include laptop { font-size: 34px; line-height: 46px; }
+    @include tablet { margin-bottom: 16px; font-size: 30px; line-height: 40px; }
+    @include mobile { font-size: 26px; line-height: 34px; }
+  }
+
+  &__text {
+    margin: 0 0 32px;
+    max-width: 600px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  &__stack {
+    margin: 0 0 32px;
+    font-size: 18px;
+    color: var(--muted);
+
+    @include mobile { font-size: 15px; }
+  }
+  &__slash { color: var(--blue); }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    margin-bottom: 32px;
+  }
+  &__meta-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+
+    &::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--blue);
+      border-radius: 4px;
+    }
+  }
+
+  &__stats {
+    display: flex;
+    gap: 48px;
+    margin-bottom: 32px;
+  }
+  &__stat { display: flex; flex-direction: column; gap: 4px; }
+  &__stat-value { font-size: 28px; line-height: 34px; font-weight: 700; }
+  &__stat-label { font-size: 13px; color: var(--muted); }
+
+  &__stores { display: flex; flex-wrap: wrap; gap: 16px; }
+  &__store img { display: block; height: 40px; width: auto; }
+
+  &__image img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+}

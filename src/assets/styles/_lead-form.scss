@@ -1,0 +1,61 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+//Белая карточка с формой
+.lead-form {
+  padding: 24px;
+  background: #fff;
+  color: var(--text);
+  border-radius: 12px;
+
+  @include mobile { padding: 20px 16px; }
+
+  &__form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+
+    @include mobile { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+
+    &--wide { grid-column: 1 / -1; }
+  }
+
+  &__label { font-size: 14px; color: var(--muted); }
+
+  &__input {
+    width: 100%;
+    padding: 8px 0;
+    border: none;
+    border-bottom: 1px solid $divider;
+    font-size: 18px;
+    font-family: inherit;
+    outline: none;
+
+    &:focus { border-bottom-color: var(--blue); }
+    @include mobile { font-size: 16px; }
+  }
+
+  &__button {
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin-top: 16px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 6px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+
+    @include mobile { justify-self: stretch; margin-top: 8px; }
+  }
+}

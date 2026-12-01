@@ -1,0 +1,21 @@
+@use "mixins" as *;
+
+.ebook {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+
+  @include tablet { grid-template-columns: 1fr; gap: 24px; }
+
+  &__title { max-width: 560px; }
+
+  &__image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+
+    @include mobile { max-width: 240px; }
+  }
+}

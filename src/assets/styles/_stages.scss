@@ -1,0 +1,64 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.stages {
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 394px));
+    grid-template-rows: repeat(3, auto);
+    justify-content: space-between;
+    gap: 24px;
+
+    @include laptop { grid-template-columns: repeat(2, 1fr); justify-content: stretch; }
+    @include mobile { grid-auto-flow: row; grid-template-columns: 1fr; grid-template-rows: none; gap: 16px; }
+  }
+
+  &__card {
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+    min-height: 172px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: $shadow-stage;
+
+    @include mobile { padding: 20px 16px; min-height: 0; }
+  }
+
+  &__num {
+    position: absolute;
+    right: 0;
+    bottom: -28px;
+    font-size: 180px;
+    line-height: 1;
+    font-weight: 700;
+    color: $stage-num;
+    pointer-events: none;
+
+    @include mobile { font-size: 120px; bottom: -16px; }
+  }
+
+  &__head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 16px;
+  }
+
+  &__icon { flex: none; width: 48px; height: 48px; object-fit: contain; }
+
+  &__title { margin: 0; font-size: 20px; font-weight: 500; }
+
+  &__text {
+    position: relative;
+    margin: 0;
+    font-size: 15px;
+    line-height: 20px;
+    max-width: 340px;
+  }
+}

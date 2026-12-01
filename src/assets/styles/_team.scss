@@ -1,0 +1,57 @@
+@use "mixins" as *;
+
+.team {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+
+  @include tablet { grid-template-columns: 1fr; gap: 32px; }
+
+  &__text { margin: 0 0 32px; max-width: 580px; font-size: 16px; line-height: 20px; }
+
+  &__stats { display: flex; flex-wrap: wrap; gap: 24px 56px; margin-bottom: 32px; }
+  &__stat { display: flex; flex-direction: column; gap: 4px; }
+  &__stat-value {
+    font-size: 48px;
+    line-height: 56px;
+    font-weight: 700;
+
+    @include laptop { font-size: 40px; line-height: 48px; }
+    @include mobile { font-size: 32px; line-height: 40px; }
+  }
+  &__stat-label { font-size: 16px; color: var(--muted); }
+
+  &__video {
+    position: relative;
+    display: block;
+    box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.4);
+
+    img { display: block; width: 100%; height: auto; }
+  }
+
+  &__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--blue);
+
+    //Белый треугольник
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-35%, -50%);
+      border-style: solid;
+      border-width: 9px 0 9px 15px;
+      border-color: transparent transparent transparent #fff;
+    }
+
+    @include mobile { width: 48px; height: 48px; }
+  }
+}
