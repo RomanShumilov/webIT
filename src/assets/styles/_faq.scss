@@ -1,0 +1,81 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.faq {
+  &__columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+    align-items: start;
+
+    @include tablet { grid-template-columns: 1fr; }
+  }
+
+  &__col { border-top: 1px solid $divider; }
+ 
+  &__col + &__col { @include tablet { border-top: none; } }
+
+  &__item { border-bottom: 1px solid $divider; }
+
+  &__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 28px 0;
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    @include mobile { padding: 20px 0; font-size: 16px; line-height: 22px; }
+  }
+
+  &__icon {
+    position: relative;
+    flex: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: $shadow-soft;
+    transition: transform 0.2s;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 22px;
+      height: 2px;
+      margin: -1px 0 0 -11px;
+      background: var(--blue);
+    }
+    &::after { transform: rotate(90deg); }
+
+    @include mobile { width: 44px; height: 44px; }
+  }
+
+  &__item[open] &__icon {
+    transform: rotate(45deg);
+    box-shadow: none;
+    background: transparent;
+
+    &::before,
+    &::after { background: $footer-label; }
+  }
+
+  &__answer {
+    margin: 0;
+    padding: 0 76px 28px 0;
+    max-width: 560px;
+    font-size: 15px;
+    line-height: 20px;
+
+    @include mobile { padding: 0 0 20px; }
+  }
+}

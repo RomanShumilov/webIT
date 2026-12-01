@@ -1,0 +1,21 @@
+@use "mixins" as *;
+
+.discuss {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+
+  @include tablet { grid-template-columns: 1fr; gap: 24px; }
+
+  &__text {
+    margin: 0;
+    max-width: 420px;
+    font-size: 16px;
+    line-height: 21px;
+
+    @include mobile { font-size: 15px; }
+  }
+
+  .section__title { margin-bottom: 24px; }
+}
