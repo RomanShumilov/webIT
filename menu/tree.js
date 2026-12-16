@@ -21,7 +21,7 @@ function createItem(data) {
   li.append(row);
 
   if (data.children && data.children.length > 0) {
-    li.classList.add('tree__item--parent', 'tree__item--open');
+    li.classList.add('tree__item--parent', /*'tree__item--open'*/);
 
     const list = document.createElement('ul');
     list.className = 'tree__list';
